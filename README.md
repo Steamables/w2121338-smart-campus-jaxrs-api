@@ -149,9 +149,6 @@ http://localhost:8080/smart-campus-api/api/v1
 
 ## 10. Sample curl Commands
 
-`-H` specifies a request header.  
-`-d` supplies the request body data.
-
 ### 10.1 Discovery Endpoint
 
 **Method:** `GET`  
@@ -165,7 +162,7 @@ curl -X GET "http://localhost:8080/smart-campus-api/api/v1"
 
 **Method:** `POST`  
 **URL:** `http://localhost:8080/smart-campus-api/api/v1/rooms`  
-**Header (`-H`):** `Content-Type: application/json`  
+**Header:** `Content-Type: application/json`  
 **Body:**
 
 ```json
@@ -176,10 +173,10 @@ curl -X GET "http://localhost:8080/smart-campus-api/api/v1"
 }
 ```
 
-**Body Data (`-d`):** the JSON request body sent to the API.
-
 ```bash
-curl -X POST "http://localhost:8080/smart-campus-api/api/v1/rooms" -H "Content-Type: application/json" -d "{\"id\":\"LIB-301\",\"name\":\"Library Quiet Study\",\"capacity\":40}"
+curl -X POST "http://localhost:8080/smart-campus-api/api/v1/rooms" 
+-H "Content-Type: application/json" 
+-d "{\"id\":\"LIB-301\",\"name\":\"Library Quiet Study\",\"capacity\":40}"
 ```
 
 ### 10.3 Get a Room by ID
@@ -195,7 +192,7 @@ curl -X GET "http://localhost:8080/smart-campus-api/api/v1/rooms/LIB-301"
 
 **Method:** `POST`  
 **URL:** `http://localhost:8080/smart-campus-api/api/v1/sensors`  
-**Header (`-H`):** `Content-Type: application/json`  
+**Header:** `Content-Type: application/json`  
 **Body:**
 
 ```json
@@ -208,10 +205,10 @@ curl -X GET "http://localhost:8080/smart-campus-api/api/v1/rooms/LIB-301"
 }
 ```
 
-**Body Data (`-d`):** the JSON request body sent to the API.
-
 ```bash
-curl -X POST "http://localhost:8080/smart-campus-api/api/v1/sensors" -H "Content-Type: application/json" -d "{\"id\":\"CO2-001\",\"type\":\"CO2\",\"status\":\"ACTIVE\",\"currentValue\":425.5,\"roomId\":\"LIB-301\"}"
+curl -X POST "http://localhost:8080/smart-campus-api/api/v1/sensors" 
+-H "Content-Type: application/json" 
+-d "{\"id\":\"CO2-001\",\"type\":\"CO2\",\"status\":\"ACTIVE\",\"currentValue\":425.5,\"roomId\":\"LIB-301\"}"
 ```
 
 ### 10.5 Filter Sensors by Type
@@ -227,7 +224,7 @@ curl -X GET "http://localhost:8080/smart-campus-api/api/v1/sensors?type=CO2"
 
 **Method:** `POST`  
 **URL:** `http://localhost:8080/smart-campus-api/api/v1/sensors/CO2-001/readings`  
-**Header (`-H`):** `Content-Type: application/json`  
+**Header:** `Content-Type: application/json`  
 **Body:**
 
 ```json
@@ -236,17 +233,17 @@ curl -X GET "http://localhost:8080/smart-campus-api/api/v1/sensors?type=CO2"
 }
 ```
 
-**Body Data (`-d`):** the JSON request body sent to the API.
-
 ```bash
-curl -X POST "http://localhost:8080/smart-campus-api/api/v1/sensors/CO2-001/readings" -H "Content-Type: application/json" -d "{\"value\":438.2}"
+curl -X POST "http://localhost:8080/smart-campus-api/api/v1/sensors/CO2-001/readings" 
+-H "Content-Type: application/json" 
+-d "{\"value\":438.2}"
 ```
 
 ### 10.7 Invalid Sensor Creation for a Missing Room
 
 **Method:** `POST`  
 **URL:** `http://localhost:8080/smart-campus-api/api/v1/sensors`  
-**Header (`-H`):** `Content-Type: application/json`  
+**Header:** `Content-Type: application/json`  
 **Body:**
 
 ```json
@@ -259,10 +256,10 @@ curl -X POST "http://localhost:8080/smart-campus-api/api/v1/sensors/CO2-001/read
 }
 ```
 
-**Body Data (`-d`):** the JSON request body sent to the API.
-
 ```bash
-curl -X POST "http://localhost:8080/smart-campus-api/api/v1/sensors" -H "Content-Type: application/json" -d "{\"id\":\"CO2-999\",\"type\":\"CO2\",\"status\":\"ACTIVE\",\"currentValue\":500,\"roomId\":\"NO-ROOM\"}"
+curl -X POST "http://localhost:8080/smart-campus-api/api/v1/sensors" 
+-H "Content-Type: application/json" 
+-d "{\"id\":\"CO2-999\",\"type\":\"CO2\",\"status\":\"ACTIVE\",\"currentValue\":500,\"roomId\":\"NO-ROOM\"}"
 ```
 
 ### 10.8 Delete a Room That Still Has Sensors
