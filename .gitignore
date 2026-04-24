@@ -1,0 +1,14 @@
+# Build output
+target/
+
+# Personal/reference coursework material
+content/
+
+# Editor and IDE local settings
+.vscode/
+nb-configuration.xml
+
+# Common local noise
+*.log
+*.class
+.DS_Store
